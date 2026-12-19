@@ -1,9 +1,13 @@
-// Utilidades compartidas: DOM seguro, formato de precios, enlaces a plataformas, ordenación y tarjeta de prenda.
-import { CATEGORIAS, CATEGORIA_URL, CONDICIONES, ETIQUETA_DISPONIBILIDAD } from '../data/products.js';
+// Utilidades compartidas: DOM seguro, formato de precios, enlaces a plataformas, ordenación y tarjeta de pieza.
+import { CATEGORIAS, CATEGORIA_URL, CATEGORIA_IMG, ETIQUETA_DISPONIBILIDAD } from '../data/products.js';
 import { SITE } from '../data/site.config.js';
 
 export const euros = new Intl.NumberFormat(SITE.idioma, { style: 'currency', currency: SITE.moneda });
 export const precioTexto = (p) => (typeof p.precio === 'number' ? euros.format(p.precio) : 'Consultar');
+
+// Las páginas de categoría viven en una carpeta (data-raiz="../"): los enlaces relativos creados aquí se corrigen solos.
+const RAIZ = (typeof document !== 'undefined' && document.body && document.body.dataset.raiz) || '';
+const ABSOLUTA = /^(?:[a-z][a-z0-9+.-]*:|#|\/|\.\.\/)/i;
 
 export function h(tag, props = {}, ...hijos) {
   const nodo = document.createElement(tag);
@@ -12,14 +16,15 @@ export function h(tag, props = {}, ...hijos) {
     if (clave === 'class') nodo.className = valor;
     else if (clave === 'text') nodo.textContent = valor;
     else if (clave.startsWith('on') && typeof valor === 'function') nodo.addEventListener(clave.slice(2), valor);
-    else nodo.setAttribute(clave, valor === true ? '' : valor);
+    else nodo.setAttribute(clave, valor === true ? '' : (RAIZ && (clave === 'href' || clave === 'src') && typeof valor === 'string' && !ABSOLUTA.test(valor) ? RAIZ + valor : valor));
   }
   for (const hijo of hijos.flat()) if (hijo != null && hijo !== false) nodo.append(hijo);
   return nodo;
 }
 
-// Solo se aceptan enlaces https a Vinted o Instagram.
+// Solo se aceptan enlaces https a Wallapop, Vinted o Instagram.
 const HOSTS = {
+  wallapop: /^https:\/\/([a-z0-9-]+\.)*wallapop\.com(\/|$)/i,
   vinted: /^https:\/\/([a-z0-9-]+\.)*vinted\.[a-z]{2,}(\/|$)/i,
   instagram: /^https:\/\/([a-z0-9-]+\.)*instagram\.com(\/|$)/i
 };
@@ -47,22 +52,24 @@ export function ordenarPrendas(lista, modo = 'recientes') {
   return [...lista].sort((a, b) => vendida(a) - vendida(b) || comparar(a, b));
 }
 
-const PRENDA_SVG =
-  '<svg viewBox="0 0 120 90" aria-hidden="true" focusable="false">' +
-  '<path d="M42 12 L54 8 Q60 18 66 8 L78 12 L100 30 L90 42 L80 34 L80 80 L40 80 L40 34 L30 42 L20 30 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>';
+const ICONO_SVG =
+  '<svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><path d="M6 80 L38 28 L56 54 L74 20 L114 80 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M26 80 V62 h8 v-6 h8 v6 h8 v18" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>';
 
-export function imagenPrenda(p) {
-  const marco = h('div', { class: 'media' });
-  if (p.imagenes && p.imagenes.length) {
-    marco.append(h('img', { src: p.imagenes[0], alt: `${p.nombre} vintage ${p.marca}, talla ${p.talla}`, loading: 'lazy', width: 600, height: 750 }));
+function marco(src, alt, nombre) {
+  const m = h('div', { class: 'media' });
+  if (src) {
+    m.append(h('img', { src, alt, loading: 'lazy', width: 600, height: 450 }));
   } else {
-    const ph = h('div', { class: 'media-ph', role: 'img', 'aria-label': `Imagen provisional de ${p.nombre}` });
-    ph.innerHTML = PRENDA_SVG; // constante estática
+    const ph = h('div', { class: 'media-ph', role: 'img', 'aria-label': `Imagen provisional de ${nombre}` });
+    ph.innerHTML = ICONO_SVG; // constante estática
     ph.append(h('span', { text: 'Imagen provisional' }));
-    marco.append(ph);
+    m.append(ph);
   }
-  return marco;
+  return m;
 }
+
+export const imagenPrenda = (p) => marco(p.imagenes && p.imagenes[0], `${p.nombre}: escenografía artesanal para wargames`, p.nombre);
+export const imagenCategoria = (k) => marco(CATEGORIA_IMG[k], `${CATEGORIAS[k]}: escenografía artesanal`, CATEGORIAS[k]);
 
 export function tarjetaPrenda(p, { nivel = 3 } = {}) {
   const vendida = p.disponibilidad === 'vendido';
@@ -71,9 +78,9 @@ export function tarjetaPrenda(p, { nivel = 3 } = {}) {
     imagenPrenda(p),
     h('div', { class: 'card-body' },
       h('a', { class: 'chip', href: CATEGORIA_URL[p.categoria] || 'catalogo.html', text: CATEGORIAS[p.categoria] || p.categoria }),
-      h(`h${nivel}`, {}, h('a', { href: `prenda.html?id=${encodeURIComponent(p.slug)}` }, p.nombre)),
-      h('p', { class: 'card-resumen', text: `${p.marca} · Talla ${p.talla}` }),
-      h('p', { class: 'card-meta', text: `${CONDICIONES[p.condicion] || ''} · ${p.epoca}` }),
+      h(`h${nivel}`, {}, h('a', { href: `pieza.html?id=${encodeURIComponent(p.slug)}` }, p.nombre)),
+      h('p', { class: 'card-resumen', text: p.dimensiones }),
+      h('p', { class: 'card-meta', text: p.escala ? `Escala ${p.escala}` : p.materiales }),
       h('p', { class: 'precio', text: precioTexto(p) }),
       etiqueta ? h('p', { class: 'badge badge-estado', text: etiqueta }) : null,
       p.provisional ? h('p', { class: 'badge', text: 'Ejemplo de demostración' }) : null));

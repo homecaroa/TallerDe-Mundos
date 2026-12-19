@@ -23,7 +23,7 @@
 /* Botones */
 .acciones { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
 .btn { display: inline-block; font: inherit; font-weight: 600; text-decoration: none; padding: .8rem 1.4rem; border-radius: 999px; border: 2px solid var(--burdeos); cursor: pointer; }
-.btn-primario { background: var(--burdeos); color: #fff; }
+.btn-primario { background: var(--burdeos); color: var(--papel); }
 .btn-primario:hover { background: var(--burdeos-h); border-color: var(--burdeos-h); }
 .btn-sec { background: transparent; color: var(--navy); border-color: var(--navy); }
 .btn-sec:hover { background: var(--navy-claro); }
@@ -43,12 +43,15 @@
 .h-c { fill: var(--navy); }
 
 /* Fondos de sección en la portada */
-#prendas { background: var(--papel-2); }
-#como { background: var(--navy-claro); }
-#categorias { background: var(--papel); }
-#ventajas { background: var(--loden-claro); }
+#ultimas-sec, #taller { background: var(--papel-2); }
+#como { background: var(--loden-claro); }
+.hero-visual img { border-radius: 8px; width: 100%; height: auto; }
+.cat { display: flex; flex-direction: column; background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--radio); overflow: hidden; text-decoration: none; }
+.cat strong { padding: .75rem 1rem 0; font-family: var(--fuente-titulo); font-size: 1.15rem; color: var(--navy); }
+.cat span { padding: 0 1rem 1rem; font-size: .9rem; opacity: .8; }
+.cat:hover { border-color: var(--navy); }
 
-/* Tarjetas de prenda */
+/* Tarjetas de pieza */
 .rejilla { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
 .card { background: var(--blanco); border: 1px solid var(--linea); border-top: 4px solid var(--navy); border-radius: var(--radio); overflow: hidden; display: flex; flex-direction: column; }
 .card:nth-child(3n+2) { border-top-color: var(--loden); }
@@ -67,7 +70,7 @@
 .media-ph { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; color: var(--navy); font-size: .85rem; }
 .media-ph svg { width: 40%; opacity: .7; }
 .chip { display: inline-block; align-self: flex-start; background: var(--loden-claro); color: var(--loden); font-weight: 600; border-radius: 999px; padding: .1rem .7rem; font-size: .8rem; margin-bottom: .5rem; }
-.badge { display: inline-block; align-self: flex-start; background: #FBEFC4; border-radius: 4px; padding: .1rem .5rem; font-size: .75rem; margin: 0; }
+.badge { display: inline-block; align-self: flex-start; background: #4A4020; border-radius: 4px; padding: .1rem .5rem; font-size: .75rem; margin: 0; }
 .mas { margin-top: 1.5rem; }
 
 /* Perfiles, ocasiones */
@@ -80,7 +83,7 @@
 /* Pasos y ventajas */
 .pasos { display: grid; gap: 1rem; counter-reset: paso; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
 .pasos li { counter-increment: paso; background: var(--blanco); border-radius: var(--radio); padding: 1.25rem; border: 1px solid var(--linea); }
-.pasos li::before { content: counter(paso); display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 700; margin-bottom: .5rem; }
+.pasos li::before { content: counter(paso); display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--navy); color: var(--papel); font-weight: 700; margin-bottom: .5rem; }
 .pasos li:nth-child(2)::before { background: var(--loden); }
 .pasos li:nth-child(3)::before { background: var(--burdeos); }
 .ventajas { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
@@ -94,7 +97,7 @@
 .faq details p { margin: .6rem 0 0; }
 
 /* Pie */
-.pie { background: var(--navy); border-top: 4px solid var(--burdeos); color: #EEF1F7; padding: 2.5rem 0 1.5rem; }
+.pie { background: #11100E; border-top: 4px solid var(--burdeos); color: #EEF1F7; padding: 2.5rem 0 1.5rem; }
 .pie a { color: #EEF1F7; }
 .pie-grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
 .pie-marca { font-family: var(--fuente-titulo); font-size: 1.4rem; font-weight: 700; margin-bottom: .25rem; }
@@ -109,4 +112,4 @@
 .logo { display: flex; align-items: center; gap: .6rem; }
 .logo img { height: 2.8rem; width: auto; }
 .hero-visual img { height: clamp(13rem, 42vw, 21rem); width: auto; margin: 0 auto; }
-a.chip:hover { background: #d9dfc3; }
+a.chip:hover { background: var(--linea); }

@@ -4,15 +4,15 @@ import { CATEGORIAS, CATEGORIA_URL } from '../data/products.js';
 import { h, urlPlataforma } from './ui.js';
 
 const NAV = [
-  ['Prendas', 'catalogo.html', 'catalogo'],
+  ['Catálogo', 'catalogo.html', 'catalogo'],
   ['Categorías', 'index.html#categorias', 'categorias'],
-  ['Cómo comprar', 'index.html#como', 'como'],
-  ['Quiénes somos', 'info.html?p=quienes-somos', 'quienes-somos'],
+  ['El taller', 'index.html#taller', 'taller'],
+  ['Contacto', 'info.html?p=contacto', 'contacto'],
   ['Preguntas', 'info.html?p=faq', 'faq']
 ];
 
 const COLUMNAS = [
-  ['Tienda', [['Todas las prendas', 'catalogo.html'], ['Cómo comprar', 'index.html#como'], ['Quiénes somos', 'info.html?p=quienes-somos']]],
+  ['Taller', [['Todo el catálogo', 'catalogo.html'], ['Cómo comprar', 'index.html#como'], ['Quiénes somos', 'info.html?p=quienes-somos']]],
   ['Ayuda', [['Preguntas frecuentes', 'info.html?p=faq'], ['Envíos y devoluciones', 'info.html?p=envios-devoluciones'], ['Contacto', 'info.html?p=contacto']]],
   ['Legal', [['Aviso legal', 'info.html?p=aviso-legal'], ['Condiciones de uso y compra', 'info.html?p=condiciones'], ['Privacidad', 'info.html?p=privacidad'], ['Cookies', 'info.html?p=cookies']]]
 ];

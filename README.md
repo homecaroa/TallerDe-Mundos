@@ -1,17 +1,10 @@
-# Caroa Vintage · Escaparate de ropa vintage de marca
+# Caroa Escenografía (nombre provisional)
 
-Web estática (HTML/CSS/JS modular, sin compilación). Cada prenda enlaza a su anuncio en Vinted: no hay carrito ni pagos.
+Escaparate estático de escenografía artesanal para wargames, juegos de mesa y dioramas. HTML + CSS + JavaScript (módulos ES6), sin build ni dependencias. Se publica en GitHub Pages. No procesa pagos: cada pieza enlaza a su anuncio en Wallapop o Vinted.
 
-## Ejecutar en local
-python3 -m http.server 8000  → abrir http://localhost:8000
-(No abrir index.html con doble clic: los módulos ES no cargan desde file://.)
-
-## Dónde se edita cada cosa
-- Prendas (fotos, medidas, estado, enlaces a anuncios): `src/data/products.js`
-- Marca, titular y URLs de tus perfiles de Vinted: `src/data/site.config.js`
-- Textos de ayuda y legales: `src/data/info-pages.js`
-- Textos de cada categoría: los 5 archivos `*-vintage.html` / `workwear-y-outdoor-vintage.html`
-- Guía de palabras clave y lanzamiento: `docs/SEO.md`
-
-## Estado
-Ver `docs/ESTADO.md`. Las prendas "Ejemplo" son de demostración: sustitúyelas por prendas reales.
+- Piezas: `src/data/products.js` (única fuente de datos; las entradas "Ejemplo" son de demostración).
+- Marca, perfiles y datos del titular: `src/data/site.config.js`.
+- Textos legales y de ayuda: `src/data/info-pages.js` (orientativos; revisar con un profesional).
+- Categorías: carpetas `edificios/`, `zonas-rocosas/`, `rios/`, `marismas/`, `colinas/` (URL limpia).
+- Probar en local: `python3 -m http.server` y abrir http://localhost:8000
+- Estado y pendientes: `docs/ESTADO.md`. SEO: `docs/SEO.md`.

@@ -3,13 +3,14 @@ import { INFO } from '../data/info-pages.js';
 import { SITE } from '../data/site.config.js';
 import { h, urlPlataforma } from './ui.js';
 
-const ENLACE_PERMITIDO = /^(info|catalogo|index|prenda)\.html(\?|#|$)/;
+const ENLACE_PERMITIDO = /^(info|catalogo|index|pieza)\.html(\?|#|$)/;
 
 function valores() {
   const e = SITE.empresa;
   return {
     titular: e.titular, nif: e.nif, domicilio: e.domicilio, email: e.email, telefono: e.telefono,
     marca: SITE.marca.nombre,
+    wallapop: urlPlataforma('wallapop', SITE.plataformas.wallapop.perfil),
     vinted: urlPlataforma('vinted', SITE.plataformas.vinted.perfil),
     instagram: urlPlataforma('instagram', SITE.redes.instagram.perfil)
   };
@@ -31,7 +32,7 @@ function texto(cadena) {
       const dato = val[m[4]];
       if (!dato) partes.push(h('mark', { class: 'pendiente', text: 'Pendiente de confirmar' }));
       else if (m[4] === 'email') partes.push(h('a', { href: `mailto:${dato}` }, dato));
-      else if (m[4] === 'vinted' || m[4] === 'instagram') partes.push(h('a', { href: dato, target: '_blank', rel: 'noopener noreferrer' }, dato.replace(/^https:\/\//, '').replace(/\/$/, '')));
+      else if (m[4] === 'wallapop' || m[4] === 'vinted' || m[4] === 'instagram') partes.push(h('a', { href: dato, target: '_blank', rel: 'noopener noreferrer' }, dato.replace(/^https:\/\//, '').replace(/\/$/, '')));
       else partes.push(dato);
     }
   }

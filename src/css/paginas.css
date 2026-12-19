@@ -4,7 +4,7 @@
 .migas li:not(:last-child)::after { content: '›'; margin-left: .5rem; opacity: .6; }
 .migas a { color: var(--burdeos); }
 
-select { font: inherit; padding: .5rem .6rem; border: 1px solid var(--navy); border-radius: 8px; background: #fff; color: var(--tinta); }
+select { font: inherit; padding: .5rem .6rem; border: 1px solid var(--navy); border-radius: 8px; background: var(--blanco); color: var(--tinta); }
 
 .filtros { display: grid; gap: .75rem 1rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); margin: 1rem 0 .5rem; padding: 1rem; background: var(--blanco); border: 1px solid var(--linea); border-left: 5px solid var(--loden); border-radius: var(--radio); }
 .filtros label { display: flex; flex-direction: column; gap: .25rem; font-weight: 600; font-size: .9rem; color: var(--navy); }

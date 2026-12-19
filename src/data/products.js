@@ -1,88 +1,64 @@
-// Fuente única de datos de las prendas. Las entradas "Ejemplo" son de DEMOSTRACIÓN (provisional: true):
-// sustitúyelas por prendas reales. Cada prenda enlaza a su anuncio en Vinted (enlaces).
+// Fuente única de datos de las piezas. Las entradas "Ejemplo" son de DEMOSTRACIÓN (provisional: true):
+// sustitúyelas por tus creaciones reales. Cada pieza enlaza a su anuncio en Wallapop o Vinted (enlaces).
+// precio = importe orientativo en € (vale el del anuncio). imagenes: rutas en assets/img/ (fotos reales).
+// escala: texto (p. ej. '28 mm') o null. disponibilidad: disponible | encargo | vendido.
 export const ESTADOS = ['borrador', 'publicado'];
-export const DISPONIBILIDADES = ['disponible', 'reservado', 'vendido'];
-export const ETIQUETA_DISPONIBILIDAD = { disponible: 'Disponible', reservado: 'Reservada', vendido: 'Vendida' };
+export const DISPONIBILIDADES = ['disponible', 'encargo', 'vendido'];
+export const ETIQUETA_DISPONIBILIDAD = { disponible: 'Disponible', encargo: 'Bajo encargo', vendido: 'Vendida' };
 
 export const CATEGORIAS = {
-  'chaquetas-deportivas': 'Chaquetas deportivas',
-  denim: 'Denim y vaqueros',
-  'polos-jerseis': 'Polos, jerséis y sudaderas',
-  workwear: 'Workwear y outdoor',
-  'camisetas-y2k': 'Camisetas gráficas y Y2K'
+  edificios: 'Edificios y construcciones',
+  'zonas-rocosas': 'Zonas rocosas',
+  rios: 'Ríos y terrenos acuáticos',
+  marismas: 'Marismas y terrenos pantanosos',
+  colinas: 'Colinas y elevaciones'
 };
 
-// Página estática de cada categoría (URL estable y texto propio para SEO).
-export const CATEGORIA_URL = {
-  'chaquetas-deportivas': 'chaquetas-deportivas-vintage.html',
-  denim: 'vaqueros-vintage.html',
-  'polos-jerseis': 'sudaderas-y-polos-vintage.html',
-  workwear: 'workwear-y-outdoor-vintage.html',
-  'camisetas-y2k': 'camisetas-y2k-vintage.html'
-};
+// Página de cada categoría: carpeta con index.html (URL limpia, texto propio para SEO).
+export const CATEGORIA_URL = Object.fromEntries(Object.keys(CATEGORIAS).map((k) => [k, `${k}/`]));
 
-export const CONDICIONES = {
-  excelente: 'Excelente',
-  'muy-bueno': 'Muy bueno',
-  bueno: 'Bueno',
-  'con-detalles': 'Con detalles (indicados)'
-};
+// Foto representativa de cada categoría (ruta en assets/img/). null = imagen provisional.
+export const CATEGORIA_IMG = { edificios: null, 'zonas-rocosas': null, rios: null, marismas: null, colinas: null };
 
-export const MEDIDAS = {
-  pecho: 'Pecho (axila a axila)',
-  hombros: 'Hombros',
-  manga: 'Manga',
-  largo: 'Largo',
-  cintura: 'Cintura',
-  entrepierna: 'Entrepierna'
-};
-
-// SEO de cada prenda real (rellena también seo.titulo y seo.descripcion):
-//   nombre:      "Chaqueta deportiva [marca] años 90" (tipo de prenda + marca + época)
-//   slug:        tipo-marca-epoca-talla, en minúsculas y con guiones (ej. chaqueta-deportiva-marca-90s-l)
-//   seo.titulo:  "[Tipo de prenda] vintage [marca] talla X" (máx. ~55 caracteres; la marca Caroa Vintage se añade sola)
-//   seo.descripcion: 120–155 caracteres con tipo de prenda, marca, época, talla y estado.
-// precio = importe orientativo en € (el definitivo es el del anuncio). imagenes: rutas en assets/img/.
-// enlaces: URL del anuncio concreto en cada plataforma (null si no está publicado allí).
 export const PRODUCTS = [
   {
-    id: 'ej-chaqueta-01', slug: 'ejemplo-chaqueta-deportiva', nombre: 'Ejemplo: chaqueta deportiva años 90',
-    marca: 'Marca de ejemplo', categoria: 'chaquetas-deportivas', epoca: '90s', talla: 'L',
-    medidas: { pecho: '58 cm', manga: '64 cm', largo: '70 cm' },
-    condicion: 'muy-bueno', defectos: 'Ejemplo: sin defectos visibles.', etiqueta: 'Ejemplo: etiqueta original visible.',
-    descripcion: 'Descripción de ejemplo para ver cómo se presenta una prenda. Sustituir por la descripción real.',
-    precio: 35, imagenes: [], enlaces: { vinted: null },
-    estado: 'publicado', disponibilidad: 'disponible', fecha: '2026-10-10', provisional: true,
-    seo: { titulo: 'Chaqueta deportiva vintage años 90 talla L', descripcion: 'Chaqueta deportiva vintage de los años 90, talla L, con medidas reales, estado explicado y enlace de compra en Vinted.' }
+    id: 'ej-edificio-01', slug: 'ejemplo-torre-ruinas', nombre: 'Ejemplo: torre de vigía en ruinas', categoria: 'edificios',
+    dimensiones: '22 x 22 x 30 cm', materiales: 'Foam, resina y pigmentos acrílicos', escala: '28 mm',
+    descripcion: 'Descripción de ejemplo para ver cómo se presenta una pieza. Sustituir por la descripción real.',
+    precio: 45, imagenes: [], enlaces: { wallapop: null, vinted: null },
+    estado: 'publicado', disponibilidad: 'disponible', fecha: '2026-12-10', provisional: true,
+    seo: { titulo: 'Torre en ruinas para wargames y juegos de mesa', descripcion: 'Torre de vigía en ruinas hecha a mano para wargames y juegos de mesa, con dimensiones, materiales y enlace de compra.' }
   },
   {
-    id: 'ej-vaqueros-01', slug: 'ejemplo-vaqueros', nombre: 'Ejemplo: vaqueros clásicos',
-    marca: 'Marca de ejemplo', categoria: 'denim', epoca: '90s', talla: '32/32',
-    medidas: { cintura: '40 cm', entrepierna: '80 cm', largo: '102 cm' },
-    condicion: 'bueno', defectos: 'Ejemplo: ligero desgaste en los bajos.', etiqueta: 'Ejemplo: etiqueta interior legible.',
-    descripcion: 'Descripción de ejemplo para ver cómo se presenta una prenda. Sustituir por la descripción real.',
-    precio: 32, imagenes: [], enlaces: { vinted: null },
-    estado: 'publicado', disponibilidad: 'disponible', fecha: '2026-10-09', provisional: true,
-    seo: { titulo: 'Vaqueros vintage clásicos talla 32/32', descripcion: 'Vaqueros vintage de hombre, talla 32/32, con medidas reales de cintura y entrepierna, estado explicado y enlace de compra en Vinted.' }
+    id: 'ej-rocas-01', slug: 'ejemplo-acantilado', nombre: 'Ejemplo: formación rocosa con acantilado', categoria: 'zonas-rocosas',
+    dimensiones: '35 x 20 x 15 cm', materiales: 'Foam, corcho y pintura acrílica', escala: '28 mm',
+    descripcion: 'Descripción de ejemplo para ver cómo se presenta una pieza. Sustituir por la descripción real.',
+    precio: 38, imagenes: [], enlaces: { wallapop: null, vinted: null },
+    estado: 'publicado', disponibilidad: 'disponible', fecha: '2026-12-09', provisional: true,
+    seo: { titulo: 'Formación rocosa y acantilado para wargames', descripcion: 'Formación rocosa con acantilado artesanal para campos de batalla de miniaturas, con dimensiones, materiales y enlace de compra.' }
   },
   {
-    id: 'ej-sudadera-01', slug: 'ejemplo-sudadera', nombre: 'Ejemplo: sudadera de marca',
-    marca: 'Marca de ejemplo', categoria: 'polos-jerseis', epoca: '2000s', talla: 'M',
-    medidas: { pecho: '54 cm', manga: '62 cm', largo: '66 cm' },
-    condicion: 'con-detalles', defectos: 'Ejemplo: pequeño desgaste en puños.', etiqueta: 'Ejemplo: etiqueta bordada.',
-    descripcion: 'Descripción de ejemplo para ver cómo se presenta una prenda. Sustituir por la descripción real.',
-    precio: 24, imagenes: [], enlaces: { vinted: null },
-    estado: 'publicado', disponibilidad: 'reservado', fecha: '2026-10-08', provisional: true,
-    seo: { titulo: 'Sudadera vintage de marca talla M', descripcion: 'Sudadera vintage de marca de los años 2000, talla M, con medidas reales, detalles de estado y enlace de compra en Vinted.' }
+    id: 'ej-rio-01', slug: 'ejemplo-tramo-rio', nombre: 'Ejemplo: tramo de río modular', categoria: 'rios',
+    dimensiones: '40 x 15 x 3 cm', materiales: 'Resina transparente y base de MDF', escala: '28 mm',
+    descripcion: 'Descripción de ejemplo para ver cómo se presenta una pieza. Sustituir por la descripción real.',
+    precio: 29, imagenes: [], enlaces: { wallapop: null, vinted: null },
+    estado: 'publicado', disponibilidad: 'encargo', fecha: '2026-12-08', provisional: true,
+    seo: { titulo: 'Tramo de río modular para escenografía', descripcion: 'Tramo de río modular hecho a mano para escenografía de wargames, fabricado bajo encargo.' }
   },
   {
-    id: 'ej-camiseta-01', slug: 'ejemplo-camiseta-y2k', nombre: 'Ejemplo: camiseta gráfica Y2K',
-    marca: 'Marca de ejemplo', categoria: 'camisetas-y2k', epoca: '2000s', talla: 'L',
-    medidas: { pecho: '56 cm', largo: '72 cm' },
-    condicion: 'muy-bueno', defectos: 'Ejemplo: estampado sin grietas.', etiqueta: null,
-    descripcion: 'Ejemplo de prenda ya vendida, para ver cómo se muestra ese estado.',
-    precio: 22, imagenes: [], enlaces: { vinted: null },
-    estado: 'publicado', disponibilidad: 'vendido', fecha: '2026-10-01', provisional: true,
-    seo: { titulo: 'Camiseta gráfica Y2K vintage talla L', descripcion: 'Camiseta gráfica vintage Y2K de principios de los 2000, talla L, con medidas reales y estado explicado.' }
+    id: 'ej-marisma-01', slug: 'ejemplo-pantano', nombre: 'Ejemplo: zona pantanosa', categoria: 'marismas',
+    dimensiones: '30 x 30 x 5 cm', materiales: 'Resina, flocado y vegetación artesanal', escala: null,
+    descripcion: 'Descripción de ejemplo para ver cómo se presenta una pieza. Sustituir por la descripción real.',
+    precio: 32, imagenes: [], enlaces: { wallapop: null, vinted: null },
+    estado: 'publicado', disponibilidad: 'disponible', fecha: '2026-12-07', provisional: true,
+    seo: { titulo: 'Terreno pantanoso para wargames', descripcion: 'Zona pantanosa artesanal con vegetación acuática para campos de batalla de miniaturas.' }
+  },
+  {
+    id: 'ej-colina-01', slug: 'ejemplo-colina', nombre: 'Ejemplo: colina modular', categoria: 'colinas',
+    dimensiones: '40 x 30 x 8 cm', materiales: 'Foam y flocado', escala: '28 mm',
+    descripcion: 'Descripción de ejemplo para ver cómo se presenta una pieza. Sustituir por la descripción real.',
+    precio: 26, imagenes: [], enlaces: { wallapop: null, vinted: null },
+    estado: 'publicado', disponibilidad: 'vendido', fecha: '2026-12-01', provisional: true,
+    seo: { titulo: 'Colina modular para campos de batalla', descripcion: 'Colina modular artesanal para wargames y juegos de mesa, con acabado de flocado y dimensiones reales.' }
   }
 ];

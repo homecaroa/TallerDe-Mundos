@@ -1,4 +1,4 @@
-// Catálogo: filtros por categoría, marca y talla, orden y parámetros en la URL.
+// Catálogo: filtro por categoría, orden y parámetros en la URL.
 import { PRODUCTS, CATEGORIAS } from '../data/products.js';
 import { h, tarjetaPrenda, ordenarPrendas } from './ui.js';
 
@@ -19,41 +19,34 @@ export function iniciar() {
   const form = document.getElementById('filtros');
   const rejilla = document.getElementById('catalogo-lista');
   const resultado = document.getElementById('resultado');
-  const { categoria, marca, talla, orden } = form.elements;
-  const unicos = (campo) => [...new Set(visibles.map((p) => p[campo]))].sort((a, b) => String(a).localeCompare(String(b), 'es', { numeric: true }));
+  const { categoria, orden } = form.elements;
 
   rellenar(categoria, 'Todas las categorías', Object.entries(CATEGORIAS).filter(([k]) => visibles.some((p) => p.categoria === k)));
-  rellenar(marca, 'Todas las marcas', unicos('marca').map((m) => [m, m]));
-  rellenar(talla, 'Todas las tallas', unicos('talla').map((t) => [t, t]));
   rellenar(orden, null, ORDENES);
 
   const params = new URLSearchParams(location.search);
   fijar(categoria, params.get('categoria') || '');
-  fijar(marca, params.get('marca') || '');
-  fijar(talla, params.get('talla') || '');
   fijar(orden, params.get('orden') || 'recientes', 'recientes');
 
   function quitarFiltros() {
-    categoria.value = marca.value = talla.value = '';
+    categoria.value = '';
     orden.value = 'recientes';
     pintar();
   }
 
   function pintar() {
     const lista = ordenarPrendas(visibles.filter((p) =>
-      (!categoria.value || p.categoria === categoria.value) && (!marca.value || p.marca === marca.value) && (!talla.value || p.talla === talla.value)), orden.value);
+      !categoria.value || p.categoria === categoria.value), orden.value);
 
-    resultado.textContent = visibles.length ? `${lista.length} ${lista.length === 1 ? 'prenda' : 'prendas'}` : '';
+    resultado.textContent = visibles.length ? `${lista.length} ${lista.length === 1 ? 'pieza' : 'piezas'}` : '';
     rejilla.replaceChildren(...(lista.length
       ? lista.map((p) => tarjetaPrenda(p, { nivel: 2 }))
       : [h('div', { class: 'vacio' },
-          h('p', { text: visibles.length ? 'No hay prendas con esos filtros.' : 'Todavía no hay prendas publicadas. Vuelve pronto.' }),
+          h('p', { text: visibles.length ? 'No hay piezas en esa categoría.' : 'Todavía no hay piezas publicadas. Vuelve pronto.' }),
           visibles.length ? h('button', { class: 'btn btn-sec', type: 'button', onclick: quitarFiltros }, 'Quitar filtros') : null)]));
 
     const q = new URLSearchParams();
     if (categoria.value) q.set('categoria', categoria.value);
-    if (marca.value) q.set('marca', marca.value);
-    if (talla.value) q.set('talla', talla.value);
     if (orden.value !== 'recientes') q.set('orden', orden.value);
     history.replaceState(null, '', q.toString() ? `?${q}` : location.pathname);
   }

@@ -33,8 +33,9 @@ export function aplicarSeo() {
 
   if (!SITE.dominio) return;
   const base = SITE.dominio.replace(/\/$/, '');
-  const archivo = location.pathname.split('/').pop() || 'index.html';
-  const claves = { 'prenda.html': ['id'], 'info.html': ['p'] }[archivo] || [];
+  const d = document.body.dataset;
+  const archivo = d.page === 'home' ? 'index.html' : d.page === 'categoria' ? `${d.categoria}/` : (location.pathname.split('/').pop() || 'index.html');
+  const claves = { 'pieza.html': ['id'], 'info.html': ['p'] }[archivo] || [];
   const params = new URLSearchParams(location.search);
   const q = new URLSearchParams();
   for (const k of claves) if (params.has(k)) q.set(k, params.get(k));
@@ -59,7 +60,7 @@ export function aplicarSeo() {
 
   const migas = [...document.querySelectorAll('.migas li')];
   if (migas.length > 1) {
-    const abs = (href) => (href === 'index.html' ? `${base}/` : `${base}/${href}`);
+    const abs = (href) => { const r = href.replace(/^(\.\.\/)+/, ''); return r === 'index.html' ? `${base}/` : `${base}/${r}`; };
     jsonLd('ld-bc', {
       '@context': 'https://schema.org', '@type': 'BreadcrumbList',
       itemListElement: migas.map((li, i) => {
