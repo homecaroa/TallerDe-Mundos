@@ -6,7 +6,7 @@
 export const INFO = {
   faq: {
     titulo: 'Preguntas frecuentes',
-    descripcion: 'Preguntas frecuentes sobre cómo comprar escenografía artesanal para wargames en Wallapop o Vinted: medidas, materiales, encargos, envíos y devoluciones en Caroa Escenografía.',
+    descripcion: 'Preguntas frecuentes sobre cómo comprar escenografía artesanal para wargames en Wallapop o Vinted: medidas, materiales, encargos, envíos y devoluciones en Taller de Mundos.',
     secciones: [
       { h: '¿Cómo compro una pieza?', p: ['Entra en la ficha de la pieza y pulsa el botón de compra. La compra, el pago y el envío se hacen en Wallapop o Vinted.'] },
       { h: '¿Se paga o se piden datos en esta web?', p: ['No. Esta web es un escaparate: no procesa pagos ni pedidos y no guarda datos de compra.'] },
@@ -18,7 +18,7 @@ export const INFO = {
   },
   'quienes-somos': {
     titulo: 'Quiénes somos',
-    descripcion: 'Conoce Caroa Escenografía: edificios, rocas, ríos, marismas y colinas hechos a mano para campos de batalla de wargames, juegos de mesa y dioramas.',
+    descripcion: 'Conoce Taller de Mundos: edificios, rocas, ríos, marismas y colinas hechos a mano para campos de batalla de wargames, juegos de mesa y dioramas.',
     secciones: [
       { h: 'Qué es {marca}', p: ['{marca} crea a mano escenografía para wargames, juegos de mesa y dioramas: edificios, zonas rocosas, ríos, marismas y colinas. Las piezas se venden a través de Wallapop o Vinted.'] },
       { h: 'Cómo trabajamos', p: ['Cada pieza se construye y pinta a mano. Cada ficha incluye fotografías propias, dimensiones, materiales y escala cuando corresponde.'] },
@@ -28,7 +28,7 @@ export const INFO = {
   },
   'envios-devoluciones': {
     titulo: 'Envíos y devoluciones',
-    descripcion: 'Cómo funcionan los envíos, las devoluciones y las reclamaciones al comprar escenografía de Caroa Escenografía a través de Wallapop o Vinted.',
+    descripcion: 'Cómo funcionan los envíos, las devoluciones y las reclamaciones al comprar escenografía de Taller de Mundos a través de Wallapop o Vinted.',
     revisionLegal: true,
     secciones: [
       { h: 'Cómo se gestiona', p: ['Esta web no vende ni envía directamente. Cada compra se hace en Wallapop o Vinted, que gestionan el pago, el envío y las reclamaciones según sus propias condiciones.'] },
@@ -39,7 +39,7 @@ export const INFO = {
   },
   contacto: {
     titulo: 'Contacto',
-    descripcion: 'Contacta con Caroa Escenografía para dudas sobre medidas, materiales, disponibilidad o encargos de escenografía artesanal.',
+    descripcion: 'Contacta con Taller de Mundos para dudas sobre medidas, materiales, disponibilidad o encargos de escenografía artesanal.',
     secciones: [
       { h: 'Consultas y encargos', p: ['Lo más rápido es escribir por la mensajería del anuncio en Wallapop ({wallapop}) o Vinted ({vinted}), o por mensaje directo en Instagram ({instagram}).'] },
       { h: 'Otros asuntos', p: ['Correo electrónico: {email}.', 'Teléfono: {telefono}.'] }
@@ -47,7 +47,7 @@ export const INFO = {
   },
   'aviso-legal': {
     titulo: 'Aviso legal',
-    descripcion: 'Aviso legal de Caroa Escenografía: datos identificativos del titular de esta web de escaparate de escenografía artesanal.',
+    descripcion: 'Aviso legal de Taller de Mundos: datos identificativos del titular de esta web de escaparate de escenografía artesanal.',
     revisionLegal: true,
     secciones: [
       { h: 'Titular del sitio', p: ['Titular: {titular}.', 'NIF: {nif}.', 'Domicilio: {domicilio}.', 'Correo electrónico: {email}.', 'Teléfono: {telefono}.'] },
@@ -58,7 +58,7 @@ export const INFO = {
   },
   condiciones: {
     titulo: 'Condiciones de uso y de compra',
-    descripcion: 'Condiciones de uso de la web de Caroa Escenografía y funcionamiento de las compras a través de Wallapop o Vinted.',
+    descripcion: 'Condiciones de uso de la web de Taller de Mundos y funcionamiento de las compras a través de Wallapop o Vinted.',
     revisionLegal: true,
     secciones: [
       { h: 'Qué es esta web', p: ['Un escaparate con las piezas disponibles. No se puede comprar ni pagar aquí.'] },
@@ -70,7 +70,7 @@ export const INFO = {
   },
   privacidad: {
     titulo: 'Política de privacidad',
-    descripcion: 'Política de privacidad de Caroa Escenografía: esta web no recoge datos personales; qué ocurre al visitar Wallapop, Vinted o Instagram.',
+    descripcion: 'Política de privacidad de Taller de Mundos: esta web no recoge datos personales; qué ocurre al visitar Wallapop, Vinted o Instagram.',
     revisionLegal: true,
     secciones: [
       { h: 'Responsable', p: ['{titular}, NIF {nif}, {domicilio}. Contacto: {email}.'] },
@@ -81,7 +81,7 @@ export const INFO = {
   },
   cookies: {
     titulo: 'Política de cookies',
-    descripcion: 'Política de cookies de Caroa Escenografía: esta web no instala cookies ni usa analítica ni publicidad.',
+    descripcion: 'Política de cookies de Taller de Mundos: esta web no instala cookies ni usa analítica ni publicidad.',
     revisionLegal: true,
     secciones: [
       { h: 'Qué usa esta web hoy', p: ['El código de esta web no instala cookies ni usa servicios de analítica, publicidad o almacenamiento local.'] },

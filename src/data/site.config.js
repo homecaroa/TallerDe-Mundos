@@ -7,7 +7,7 @@ export const SITE = {
   moneda: 'EUR',
   enConstruccion: true, // aviso de contenido provisional en el pie; poner false al publicar piezas reales
   marca: {
-    nombre: 'Caroa Escenografía', // PROVISIONAL: confirmar nombre, dominio y marca
+    nombre: 'Taller de Mundos', // Elegido; comprobar que Instagram, Wallapop, dominio y OEPM están libres
     esProvisional: true,
     logo: 'assets/logo-512.png', // PROVISIONAL (logo anterior)
     logoCabecera: 'assets/logo-cabecera.png',

@@ -7,7 +7,7 @@ Transformación de la web de ropa vintage a escenografía artesanal. Fase 1 (aud
 HTML/CSS/JS vanilla con módulos ES6, sin build ni tests, GitHub Pages en subcarpeta. Una página por `data-page` + `src/js/main.js`. Categorías en carpetas con `index.html` (`data-raiz="../"`: `ui.js` corrige los enlaces relativos creados por JS).
 
 ## Decisiones
-- Nombre de marca PROVISIONAL: "Caroa Escenografía". Logo (daga) provisional.
+- Nombre de marca: "Taller de Mundos" (elegido por la titular; comprobar disponibilidad). Logo (daga con "Caroa") provisional.
 - URLs limpias por carpeta. Ficha: `pieza.html?id=<slug>`.
 - Estados: disponible, bajo encargo (`encargo`), vendida. Plataformas: Wallapop y Vinted.
 - Sin carrito, pagos, backend ni panel (restricción de esta fase).

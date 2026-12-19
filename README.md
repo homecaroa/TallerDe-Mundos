@@ -1,4 +1,4 @@
-# Caroa Escenografía (nombre provisional)
+# Taller de Mundos
 
 Escaparate estático de escenografía artesanal para wargames, juegos de mesa y dioramas. HTML + CSS + JavaScript (módulos ES6), sin build ni dependencias. Se publica en GitHub Pages. No procesa pagos: cada pieza enlaza a su anuncio en Wallapop o Vinted.
 
