@@ -1,7 +1,7 @@
 /* Cabecera */
 .cabecera { background: var(--blanco); border-top: 4px solid var(--navy); border-bottom: 1px solid var(--linea); position: sticky; top: 0; z-index: 50; }
 .bar { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; min-height: 3.75rem; }
-.logo { font-family: var(--fuente-titulo); font-weight: 700; font-size: 1.45rem; color: var(--navy); text-decoration: none; margin-right: auto; }
+.logo { font-family: var(--fuente-titulo); font-weight: 400; font-size: 1.75rem; color: var(--navy); text-decoration: none; margin-right: auto; }
 .cab-enlaces { order: 2; display: flex; gap: .5rem; }
 .cab-enlaces a { text-decoration: none; padding: .35rem .8rem; border: 1px solid var(--navy); border-radius: 999px; color: var(--navy); font-size: .9rem; }
 .cab-enlaces a:hover { background: var(--navy-claro); }
@@ -96,7 +96,7 @@
 .pie { background: #11100E; border-top: 4px solid var(--burdeos); color: #EEF1F7; padding: 2.5rem 0 1.5rem; }
 .pie a { color: #EEF1F7; }
 .pie-grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
-.pie-marca { font-family: var(--fuente-titulo); font-size: 1.4rem; font-weight: 700; margin-bottom: .25rem; }
+.pie-marca { font-family: var(--fuente-titulo); font-size: 1.4rem; font-weight: 400; margin-bottom: .25rem; }
 .pie-titulo { font-family: var(--fuente); font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .5rem; color: #CBD6A6; }
 .pie li { margin-bottom: .35rem; }
 .pie-legal { margin: 2rem 0 0; font-size: .85rem; opacity: .85; border-top: 1px solid rgba(238, 241, 247, .25); padding-top: 1rem; }
@@ -192,7 +192,7 @@ main { counter-reset: cap; }
 .card h2, .card h3 { font-size: 1.55rem; }
 .card-resumen { font-size: .9rem; margin-bottom: .25rem; }
 .card-meta { font-size: .8rem; letter-spacing: .04em; opacity: .75; }
-.precio { font-family: var(--fuente-titulo); font-size: 1.7rem; font-weight: 700; color: var(--tinta); }
+.precio { font-family: var(--fuente-titulo); font-size: 1.8rem; font-weight: 400; color: var(--tinta); }
 .chip { background: none; color: var(--loden); border-radius: 0; padding: 0; font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; }
 a.chip:hover { background: none; color: var(--burdeos); text-decoration: underline; }
 .media-ph { background: var(--topo) var(--navy-claro); color: var(--piedra); letter-spacing: .12em; text-transform: uppercase; font-size: .68rem; }
@@ -210,7 +210,7 @@ a.chip:hover { background: none; color: var(--burdeos); text-decoration: underli
 .pasos li:nth-child(2)::before, .pasos li:nth-child(3)::before { background: var(--carbon); }
 .ventajas > div { border-top: 1px solid var(--linea); padding-top: 1.1rem; }
 .ventajas h3 { color: var(--tinta); }
-.faq summary { font-family: var(--fuente-titulo); font-size: 1.3rem; font-weight: 700; color: var(--tinta); }
+.faq summary { font-family: var(--fuente-titulo); font-size: 1.4rem; font-weight: 400; color: var(--tinta); }
 .vacio, .aviso { border-radius: 0; }
 
 /* Pie */
@@ -226,3 +226,5 @@ a.chip:hover { background: none; color: var(--burdeos); text-decoration: underli
 .cat .media-ph svg { position: absolute; top: 1.1rem; right: 1.4rem; width: 4.2rem; opacity: .55; }
 .cat .media-ph span { position: absolute; top: 1.2rem; left: 1.4rem; font-size: .6rem; letter-spacing: .18em; }
 .cat .media { overflow: hidden; }.pie-marca { line-height: 1.05; }
+.logo { font-size: 1.75rem; }
+.precio { font-family: var(--fuente); font-weight: 700; font-size: 1.35rem; letter-spacing: 0; }
