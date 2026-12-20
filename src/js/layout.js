@@ -29,6 +29,7 @@ const externo = (nombre, url) => h('a', { href: url, target: '_blank', rel: 'noo
 export function montarCabecera(pagina) {
   const cont = document.getElementById('site-header');
   if (!cont) return;
+  cont.classList.add('t-oscuro');
   const menu = h('nav', { id: 'menu', class: 'nav', 'aria-label': 'Principal' },
     NAV.map(([texto, href, clave]) => h('a', { href, 'aria-current': clave === pagina ? 'page' : null }, texto)));
   const boton = h('button', {
@@ -47,6 +48,7 @@ export function montarCabecera(pagina) {
 export function montarPie() {
   const cont = document.getElementById('site-footer');
   if (!cont) return;
+  cont.classList.add('t-oscuro');
   const e = SITE.empresa;
   const titular = e.titular
     ? ['Titular: ' + e.titular, e.nif, e.domicilio].filter(Boolean).join(' · ') + '.'

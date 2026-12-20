@@ -49,3 +49,30 @@ select { font: inherit; padding: .5rem .6rem; border: 1px solid var(--navy); bor
 .revisamos { list-style: disc; padding-left: 1.25rem; max-width: 44rem; }
 .revisamos li { margin-bottom: .35rem; }
 .bloque .enlaces-cat { margin-top: .5rem; }
+
+/* ===== Rediseño premium: páginas interiores ===== */
+.pagina h1 { margin-bottom: .35em; }
+.pagina h1::after { content: ''; display: block; width: 3.5rem; height: 2px; background: var(--oxido); margin-top: .8rem; }
+.migas { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; }
+.migas a { color: var(--loden); }
+select { border-radius: 0; border-color: var(--linea); min-height: 2.75rem; }
+.filtros { border-radius: 0; background: var(--blanco); }
+.filtros label { font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--tinta); }
+.ficha { gap: clamp(1.5rem, 4vw, 3.5rem); }
+.ficha .media { border-radius: 0; border: 1px solid var(--linea); }
+.ficha h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+.ficha .precio { font-size: 2.6rem; }
+.ficha .precio small { font-family: var(--fuente); font-size: .72rem; letter-spacing: .04em; opacity: .7; }
+.ficha .lead { color: var(--tinta); opacity: .85; }
+.mini { border-radius: 0; }
+.disp { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; }
+.medidas div { max-width: 30rem; }
+.medidas dt { font-size: .7rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--piedra); align-self: center; }
+.medidas dd { font-family: var(--fuente-titulo); font-size: 1.3rem; font-weight: 600; text-align: right; }
+.bloque > h2 { border-bottom: 1px solid var(--linea); }
+.info-nav { border-radius: 0; border-top-color: var(--oxido); }
+.enlaces-cat a { border-radius: 0; border-color: var(--linea); color: var(--tinta); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+.enlaces-cat a:hover { background: var(--tinta); color: var(--papel); }
+.texto-seo { font-size: 1.1rem; }
+.texto-seo p:first-child { font-family: var(--fuente-titulo); font-size: 1.5rem; line-height: 1.35; font-weight: 600; }
+.texto-seo { margin-bottom: 2.5rem; }

@@ -7,6 +7,14 @@ function pintar(id, lista, textoVacio) {
   document.getElementById(id)?.replaceChildren(...(lista.length ? lista.map((p) => tarjetaPrenda(p)) : [h('p', { class: 'vacio', text: textoVacio })]));
 }
 
+const DESCRIPCION = {
+  edificios: 'Casas medievales, ruinas, torres y fortificaciones.',
+  'zonas-rocosas': 'Formaciones rocosas, acantilados, montañas y cuevas.',
+  rios: 'Ríos, arroyos, orillas y cascadas modulares.',
+  marismas: 'Pantanos, zonas fangosas y vegetación acuática.',
+  colinas: 'Colinas, lomas, mesetas y desniveles.'
+};
+
 export function iniciar() {
   const visibles = PRODUCTS.filter((p) => p.estado === 'publicado');
   pintar('ultimas', ordenarPrendas(visibles, 'recientes').slice(0, 4), 'Pronto habrá nuevas creaciones.');
@@ -14,8 +22,8 @@ export function iniciar() {
 
   document.getElementById('categorias-lista')?.replaceChildren(...Object.entries(CATEGORIAS).map(([k, texto]) => {
     const n = visibles.filter((p) => p.categoria === k).length;
-    return h('a', { class: 'cat', href: CATEGORIA_URL[k] }, imagenCategoria(k), h('strong', { text: texto }),
-      h('span', { text: n ? `${n} ${n === 1 ? 'pieza' : 'piezas'}` : 'Próximamente' }));
+    return h('a', { class: 'cat', href: CATEGORIA_URL[k] }, imagenCategoria(k), h('div', { class: 'cat-txt' }, h('strong', { text: texto }), h('em', { text: DESCRIPCION[k] || '' }),
+      h('span', { text: n ? `${n} ${n === 1 ? 'pieza' : 'piezas'}` : 'Próximamente' })));
   }));
 
   document.getElementById('plataformas-botones')?.replaceChildren(

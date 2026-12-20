@@ -14,7 +14,7 @@ HTML/CSS/JS vanilla con módulos ES6, sin build ni tests, GitHub Pages en subcar
 - Repo con nombre antiguo ("RopaVintage"): renombrar al elegir dominio (cambia la URL).
 
 ## Implementado
-Tema oscuro, portada nueva, menú, 5 categorías con texto SEO, catálogo con filtro, ficha (dimensiones, materiales, escala, estado), textos legales reescritos, validación de datos, 5 piezas de ejemplo con imagen provisional.
+Rediseño premium (paleta de materiales, tipografía propia alojada en `assets/fonts/`, portada editorial, láminas de pieza), calculadora interna de precios (`herramientas/calculadora.html`, noindex, datos solo en el navegador), portada nueva, menú, 5 categorías con texto SEO, catálogo con filtro, ficha (dimensiones, materiales, escala, estado), textos legales reescritos, validación de datos, 5 piezas de ejemplo con imagen provisional.
 
 ## Pendiente
 - Fotos reales (`assets/img/`, `CATEGORIA_IMG`, hero en `index.html`) y piezas reales en `products.js`.
@@ -24,7 +24,7 @@ Tema oscuro, portada nueva, menú, 5 categorías con texto SEO, catálogo con fi
 
 ## Pruebas (Fase 2)
 Hechas: `node --check` de todos los JS; 0 enlaces/rutas/imports rotos en los HTML y JS; validación de datos sin errores; búsqueda de restos de la tienda antigua.
-No hechas: revisión visual en navegador y móvil; contraste de colores medido.
+Rediseño: revisado en navegador a 1280, 768 y 390 px sin errores de consola ni desbordes. No hecho: contraste de colores medido; enlaces reales de Wallapop/Vinted (aún sin configurar).
 
 ## Problemas conocidos
 Las páginas de ficha, catálogo e información se leen con JavaScript (no indexables como páginas individuales hasta prerenderizar).

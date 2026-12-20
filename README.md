@@ -8,3 +8,4 @@ Escaparate estático de escenografía artesanal para wargames, juegos de mesa y 
 - Categorías: carpetas `edificios/`, `zonas-rocosas/`, `rios/`, `marismas/`, `colinas/` (URL limpia).
 - Probar en local: `python3 -m http.server` y abrir http://localhost:8000
 - Estado y pendientes: `docs/ESTADO.md`. SEO: `docs/SEO.md`.
+- Calculadora interna de precios: `herramientas/calculadora.html` (no enlazada; datos solo en tu navegador).

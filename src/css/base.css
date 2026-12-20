@@ -1,47 +1,50 @@
 :root {
-  /* Tema oscuro: piedra, tierra y musgo (nombres de variable heredados) */
-  --papel: #1C1B18;
-  --papel-2: #25231F;
-  --blanco: #2B2924;
-  --linea: #433F36;
-  /* Texto */
-  --tinta: #E8E1D0;
-  /* Azul navy */
-  --navy: #DCCB9F;
-  --navy-h: #12110F;
-  --navy-claro: #2F2D27;
-  /* Verde loden */
-  --loden: #A8B878;
-  --loden-claro: #2D3321;
-  /* Rojo burdeos */
-  --burdeos: #C27A4A;
-  --burdeos-h: #D98F5C;
-  --burdeos-claro: #3A2A20;
-  --radio: 12px;
-  --ancho: 68rem;
-  --fuente-titulo: Georgia, 'Times New Roman', serif;
-  --fuente: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Paleta de materiales: carbón, piedra, arena, pergamino, tierra, musgo, óxido */
+  --carbon: #242723; --piedra: #77776C; --arena: #C4B69C; --pergamino: #E8DFCB; --tierra: #70543D; --musgo: #59634A; --oxido: #965D40;
+  /* Tema claro (por defecto). Los nombres de variable se conservan; .t-oscuro los redefine */
+  --papel: #E8DFCB;
+  --papel-2: #DDD2B8;
+  --blanco: #F2EBDA;
+  --linea: #C4B69C;
+  --tinta: #242723;
+  --navy: #3B3226;
+  --navy-h: #1B1D1A;
+  --navy-claro: #D9CEB4;
+  --loden: #59634A;
+  --loden-claro: #D3D2B8;
+  --burdeos: #8A5237;
+  --burdeos-h: #A86A49;
+  --burdeos-claro: #E6D3C2;
+  --radio: 2px;
+  --ancho: 70rem;
+  --fuente-titulo: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --fuente: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .2 0 0 0 0 .12 0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --topo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='520' viewBox='0 0 900 520' fill='none' stroke='%23C4B69C' stroke-opacity='.17' stroke-width='1.2'%3E%3Cpath d='M-20 80C140 0 260 140 420 60S680 -20 920 70'/%3E%3Cpath d='M-20 114C140 34 260 174 420 94S680 14 920 104'/%3E%3Cpath d='M-20 148C140 68 260 208 420 128S680 48 920 138'/%3E%3Cpath d='M-20 182C140 102 260 242 420 162S680 82 920 172'/%3E%3Cpath d='M-20 216C140 136 260 276 420 196S680 116 920 206'/%3E%3Cpath d='M-20 250C140 170 260 310 420 230S680 150 920 240'/%3E%3Cpath d='M-20 284C140 204 260 344 420 264S680 184 920 274'/%3E%3Cpath d='M-20 318C140 238 260 378 420 298S680 218 920 308'/%3E%3Cpath d='M-20 352C140 272 260 412 420 332S680 252 920 342'/%3E%3Cpath d='M-20 386C140 306 260 446 420 366S680 286 920 376'/%3E%3Cpath d='M-20 420C140 340 260 480 420 400S680 320 920 410'/%3E%3Cpath d='M-20 454C140 374 260 514 420 434S680 354 920 444'/%3E%3Cpath d='M-20 488C140 408 260 548 420 468S680 388 920 478'/%3E%3Cpath d='M-20 522C140 442 260 582 420 502S680 422 920 512'/%3E%3Cpath d='M-20 556C140 476 260 616 420 536S680 456 920 546'/%3E%3Cpath d='M-20 590C140 510 260 650 420 570S680 490 920 580'/%3E%3C/svg%3E");
 }
+@font-face { font-family: 'Cormorant Garamond'; font-weight: 600; font-style: normal; font-display: swap; src: url(../../assets/fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Cormorant Garamond'; font-weight: 700; font-style: normal; font-display: swap; src: url(../../assets/fonts/cormorant-garamond-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: Inter; font-weight: 100 900; font-style: normal; font-display: swap; src: url(../../assets/fonts/inter-latin-wght-normal.woff2) format('woff2'); }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 5rem; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
 }
-body { margin: 0; background: var(--papel); color: var(--tinta); font: 1rem/1.6 var(--fuente); }
+body { margin: 0; background: var(--papel) var(--grano); color: var(--tinta); font: 1rem/1.65 var(--fuente); font-synthesis: none; }
 img, svg { max-width: 100%; display: block; }
-h1, h2, h3 { font-family: var(--fuente-titulo); line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.01em; color: var(--navy); }
-h1 { font-size: clamp(2rem, 6vw, 3.25rem); }
-h2 { font-size: clamp(1.5rem, 4vw, 2.1rem); }
-h3 { font-size: 1.2rem; }
+h1, h2, h3 { font-family: var(--fuente-titulo); font-weight: 700; line-height: 1.08; margin: 0 0 .5em; letter-spacing: 0; color: var(--tinta); }
+h1 { font-size: clamp(2.5rem, 7vw, 4.4rem); }
+h2 { font-size: clamp(1.9rem, 4.5vw, 2.7rem); }
+h3 { font-size: 1.45rem; }
 p { margin: 0 0 1em; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 a { color: inherit; }
-:focus-visible { outline: 3px solid var(--burdeos); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--oxido); outline-offset: 2px; }
 .wrap { width: min(100% - 2rem, var(--ancho)); margin-inline: auto; }
 .skip { position: absolute; left: -999px; top: 0; background: var(--navy); color: var(--papel); padding: .5rem 1rem; z-index: 100; }
 .skip:focus { left: 0; }
-.seccion { padding: 3rem 0; }
+.seccion { padding: clamp(3.5rem, 8vw, 6rem) 0; }
 .seccion-alt { background: var(--papel-2); }
 .seccion-cab { max-width: 40rem; margin-bottom: 1.5rem; }
 .vacio { padding: 1.5rem; border: 1px dashed var(--navy); border-radius: var(--radio); background: var(--blanco); }

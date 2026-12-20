@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora de precios (uso interno)</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="../src/css/base.css">
+  <style>
+    .calc { display: grid; gap: 2rem; margin: 1.5rem 0 3rem; }
+    @media (min-width: 800px) { .calc { grid-template-columns: 1fr 1fr; align-items: start; } }
+    fieldset { border: 1px solid var(--linea); background: var(--blanco); padding: 1.2rem; margin: 0 0 1rem; display: grid; gap: .9rem; }
+    legend { font: 700 1.3rem var(--fuente-titulo); padding: 0 .4rem; }
+    label { display: flex; flex-direction: column; gap: .3rem; font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+    label small { font-weight: 400; letter-spacing: 0; text-transform: none; opacity: .75; }
+    input { font: 1rem var(--fuente); padding: .7rem; min-height: 2.75rem; border: 1px solid var(--linea); background: var(--papel); color: var(--tinta); border-radius: 0; }
+    dl { margin: 0; } dl div { display: flex; justify-content: space-between; gap: 1rem; padding: .65rem 0; border-bottom: 1px solid var(--linea); }
+    dt { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; } dd { margin: 0; font: 700 1.25rem var(--fuente-titulo); text-align: right; }
+    .destacado { background: var(--tinta); color: var(--papel); padding: .9rem 1rem; } .destacado dt, .destacado dd { color: var(--papel); }
+    .alerta { background: #E6D3C2; border: 1px solid #965D40; padding: .8rem 1rem; margin: 0 0 1rem; }
+    .btns { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+    .btn { cursor: pointer; font: 600 .78rem var(--fuente); border: 1px solid var(--tinta); background: none; color: var(--tinta); padding: .9rem 1.4rem; min-height: 2.9rem; text-transform: uppercase; letter-spacing: .12em; }
+    .nota { font-size: .85rem; opacity: .85; }
+  </style>
+</head>
+<body>
+  <main class="wrap" style="padding-top:2rem">
+    <p class="nota"><a href="../index.html">← Volver a la web</a> · Herramienta interna: no está enlazada ni indexada.</p>
+    <h1>Calculadora de precios</h1>
+    <p class="nota">Tus datos se guardan solo en este navegador. No salen de tu dispositivo ni se suben al repositorio.</p>
+    <div class="calc">
+      <form id="f" autocomplete="off">
+        <fieldset><legend>Costes de la pieza</legend>
+          <label>Materiales (€)<input id="mat" inputmode="decimal" value="0"></label>
+          <label>Horas de trabajo<input id="horas" inputmode="decimal" value="0"></label>
+          <label>Tu tarifa por hora (€/h)<small>Lo que quieres cobrar por tu tiempo</small><input id="tarifa" inputmode="decimal" value="0"></label>
+          <label>Otros costes (€)<small>Embalaje, pintura repartida, herramientas…</small><input id="otros" inputmode="decimal" value="0"></label>
+        </fieldset>
+        <fieldset><legend>Margen y deducciones</legend>
+          <label>Margen deseado (% sobre el precio)<input id="margen" inputmode="decimal" value="30"></label>
+          <label>Comisión de la plataforma (%)<small>Compruébala en las condiciones actuales de Wallapop o Vinted</small><input id="comision" inputmode="decimal" value="0"></label>
+          <label>Impuestos sobre las ventas (%)<small>Consúltalo con un gestor; 0 si aún no aplica</small><input id="impuestos" inputmode="decimal" value="0"></label>
+        </fieldset>
+        <fieldset><legend>Lo que paga el cliente</legend>
+          <label>Envío estimado (€)<input id="envio" inputmode="decimal" value="0"></label>
+          <label>Tarifa de protección u otros gastos del comprador (€)<input id="comp" inputmode="decimal" value="0"></label>
+          <label>Precio que ya has fijado en la plataforma (€)<small>Opcional: si lo rellenas, calcula el margen real con ese precio</small><input id="fijado" inputmode="decimal" value=""></label>
+        </fieldset>
+        <div class="btns"><button type="button" class="btn" id="copiar">Copiar resumen</button><button type="button" class="btn" id="reset">Reiniciar</button></div>
+      </form>
+      <section aria-live="polite"><h2>Resultado</h2><div id="aviso"></div><dl id="resultado"></dl></section>
+    </div>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const IDS = ['mat', 'horas', 'tarifa', 'otros', 'margen', 'comision', 'impuestos', 'envio', 'comp', 'fijado'];
+    const CLAVE = 'tdm-calculadora';
+    const num = (id) => { const v = parseFloat(String($(id).value).replace(',', '.')); return Number.isFinite(v) && v >= 0 ? v : 0; };
+    const eur = (n) => n.toLocaleString('es-ES', { style: 'currency', currency: 'EUR' });
+    let resumen = '';
+
+    function calcular() {
+      const mano = num('horas') * num('tarifa');
+      const costes = num('mat') + mano + num('otros');
+      const ded = (num('comision') + num('impuestos')) / 100;
+      const den = 1 - num('margen') / 100 - ded;
+      const lista = $('resultado'), aviso = $('aviso');
+      lista.replaceChildren(); aviso.replaceChildren(); resumen = '';
+      if (den <= 0 || ded >= 1) { aviso.className = 'alerta'; aviso.textContent = 'Margen + comisión + impuestos deben sumar menos del 100 %.'; return; }
+      const minimo = costes / (1 - ded);
+      const sugerido = costes / den;
+      let redondeado = Math.floor(sugerido) + 0.99; if (redondeado < sugerido) redondeado = Math.ceil(sugerido) + 0.99;
+      const fijado = num('fijado') > 0;
+      const precio = fijado ? num('fijado') : redondeado;
+      const deducciones = precio * ded;
+      const neto = precio - deducciones - costes;
+      const porHora = num('horas') ? (neto + mano) / num('horas') : null;
+      const total = precio + num('envio') + num('comp');
+      const filas = [
+        ['Coste de fabricación', eur(costes)],
+        ['Precio mínimo (sin beneficio)', eur(minimo)],
+        ['Precio recomendado', eur(sugerido)],
+        [fijado ? 'Precio fijado por ti' : 'Precio a publicar (redondeado)', eur(precio), true],
+        ['Comisión e impuestos estimados', eur(deducciones)],
+        ['Beneficio neto', eur(neto)],
+        ['Margen real', (precio ? neto / precio * 100 : 0).toFixed(1).replace('.', ',') + ' %'],
+        ['Ganas por hora (tarifa + beneficio)', porHora === null ? '—' : eur(porHora)],
+        ['Total que paga el cliente', eur(total), true]
+      ];
+      for (const [k, v, d] of filas) { const div = document.createElement('div'); if (d) div.className = 'destacado'; const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; div.append(dt, dd); lista.append(div); }
+      if (neto < 0) { aviso.className = 'alerta'; aviso.textContent = 'Con este precio pierdes dinero: no cubre los costes y las deducciones.'; } else aviso.className = '';
+      resumen = filas.map(([k, v]) => `${k}: ${v}`).join('\n');
+    }
+    function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(Object.fromEntries(IDS.map((i) => [i, $(i).value])))); } catch (e) { /* sin almacenamiento */ } }
+    try { const g = JSON.parse(localStorage.getItem(CLAVE) || 'null'); if (g) IDS.forEach((i) => { if (g[i] !== undefined) $(i).value = g[i]; }); } catch (e) { /* ignorar */ }
+    IDS.forEach((i) => $(i).addEventListener('input', () => { calcular(); guardar(); }));
+    $('copiar').addEventListener('click', () => { navigator.clipboard && navigator.clipboard.writeText(resumen); $('copiar').textContent = 'Copiado'; setTimeout(() => { $('copiar').textContent = 'Copiar resumen'; }, 1500); });
+    $('reset').addEventListener('click', () => { try { localStorage.removeItem(CLAVE); } catch (e) { /* ignorar */ } location.reload(); });
+    $('f').addEventListener('submit', (e) => e.preventDefault());
+    calcular();
+  </script>
+</body>
+</html>
