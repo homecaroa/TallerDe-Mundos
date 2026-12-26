@@ -16,8 +16,11 @@ HTML/CSS/JS vanilla con módulos ES6, sin build ni tests, GitHub Pages en subcar
 ## Implementado
 Rediseño premium (paleta de materiales, tipografía propia alojada en `assets/fonts/`, portada editorial, láminas de pieza), calculadora interna de precios (`herramientas/calculadora.html`, noindex, datos solo en el navegador), portada nueva, menú, 5 categorías con texto SEO, catálogo con filtro, ficha (dimensiones, materiales, escala, estado), textos legales reescritos, validación de datos, 5 piezas de ejemplo con imagen provisional.
 
+## Catálogo (26-12-2026)
+4 piezas reales con fotos en `assets/img/`. Precio, medidas, materiales, escala, disponibilidad y enlaces sin confirmar (`disponibilidad: consultar`). Ruina de edificio: sin foto. Marismas: sin piezas (su imagen de categoría es la placa de la charca). Probado en local, no en la web publicada.
+
 ## Pendiente
-- Fotos reales (`assets/img/`, `CATEGORIA_IMG`, hero en `index.html`) y piezas reales en `products.js`.
+- Datos de cada pieza en `products.js` y confirmar si las miniaturas se incluyen.
 - Enlaces reales de Wallapop/Vinted/Instagram en `site.config.js`; datos del titular; textos legales revisados.
 - Regenerar `og-caroa.png` y logos con el nombre definitivo (pueden contener el nombre antiguo).
 - Quitar `noindex` al lanzar y definir `SITE.dominio`; sitemap.

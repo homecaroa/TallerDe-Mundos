@@ -18,7 +18,10 @@ const DESCRIPCION = {
 export function iniciar() {
   const visibles = PRODUCTS.filter((p) => p.estado === 'publicado');
   pintar('ultimas', ordenarPrendas(visibles, 'recientes').slice(0, 4), 'Pronto habrá nuevas creaciones.');
-  pintar('disponibles', ordenarPrendas(visibles.filter((p) => p.disponibilidad !== 'vendido'), 'recientes').slice(0, 4), 'Ahora mismo no hay piezas disponibles. Escríbenos si quieres un encargo.');
+  pintar('disponibles', ordenarPrendas(visibles.filter((p) => ['disponible', 'encargo'].includes(p.disponibilidad)), 'recientes').slice(0, 4), 'Ahora mismo no hay piezas disponibles. Escríbenos si quieres un encargo.');
+
+  const disponibles = document.getElementById('disponibles-sec');
+  if (disponibles) disponibles.hidden = !visibles.some((p) => ['disponible', 'encargo'].includes(p.disponibilidad));
 
   document.getElementById('categorias-lista')?.replaceChildren(...Object.entries(CATEGORIAS).map(([k, texto]) => {
     const n = visibles.filter((p) => p.categoria === k).length;

@@ -78,3 +78,6 @@ select { border-radius: 0; border-color: var(--linea); min-height: 2.75rem; }
 .texto-seo { margin-bottom: 2.5rem; }
 .ficha .precio { font-size: 2rem; }
 .medidas dd { font-family: var(--fuente); font-size: 1rem; font-weight: 600; }
+
+/* Fotos apaisadas: la ficha usa 4:3 para no recortarlas */
+.ficha .media { aspect-ratio: 4 / 3; }
