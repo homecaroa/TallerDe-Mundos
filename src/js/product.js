@@ -40,7 +40,7 @@ function compra(p) {
   return h('div', {},
     h('p', { class: 'disp', text: ETIQUETA_DISPONIBILIDAD[p.disponibilidad] }),
     h('div', { class: 'acciones' }, (activas.length ? activas : claves.slice(0, 1)).map((k) => botonPlataforma(k, p.enlaces && p.enlaces[k], null, 'btn btn-primario'))),
-    h('p', { class: 'nota', text: p.disponibilidad === 'encargo' ? 'Se fabrica bajo encargo: consulta plazo y precio final antes de comprar.' : 'La compra, el pago y el envío se hacen en la plataforma que elijas, con sus condiciones.' }));
+    h('p', { class: 'nota', text: p.disponibilidad === 'encargo' ? 'Se fabrica bajo encargo: consulta plazo y precio final antes de comprar.' : 'Precio de pieza en stock; los encargos se presupuestan según la pieza. La compra, el pago y el envío se hacen en la plataforma que elijas, con sus condiciones.' }));
 }
 
 function cabecera(p) {
