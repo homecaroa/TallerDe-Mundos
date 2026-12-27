@@ -19,8 +19,8 @@ export const SITE = {
   empresa: { titular: 'Caroa', nif: null, domicilio: null, email: null, telefono: null },
   // URL de TUS perfiles de venta (https y de la plataforma; si no, se ignoran).
   plataformas: {
-    wallapop: { nombre: 'Wallapop', perfil: null },
-    vinted: { nombre: 'Vinted', perfil: null }
+    wallapop: { nombre: 'Wallapop', perfil: 'https://www.wallapop.com/user/andresc-30987190' },
+    vinted: { nombre: 'Vinted', perfil: 'https://www.vinted.es/member/50242504-gurruel' }
   },
   redes: {
     instagram: { nombre: 'Instagram', perfil: null }
