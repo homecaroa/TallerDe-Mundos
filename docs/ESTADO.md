@@ -17,7 +17,7 @@ HTML/CSS/JS vanilla con módulos ES6, sin build ni tests, GitHub Pages en subcar
 Rediseño premium (paleta de materiales, tipografía propia alojada en `assets/fonts/`, portada editorial, láminas de pieza), calculadora interna de precios (`herramientas/calculadora.html`, noindex, datos solo en el navegador), portada nueva, menú, 5 categorías con texto SEO, catálogo con filtro, ficha (dimensiones, materiales, escala, estado), textos legales reescritos, validación de datos, 5 piezas de ejemplo con imagen provisional.
 
 ## Catálogo (26-12-2026)
-4 piezas reales con fotos en `assets/img/`. Precio, medidas, materiales, escala, disponibilidad y enlaces sin confirmar (`disponibilidad: consultar`). Ruina de edificio: sin foto. Marismas: sin piezas (su imagen de categoría es la placa de la charca). Probado en local, no en la web publicada.
+5 piezas reales con fotos en `assets/img/`. Precio, medidas, materiales, escala, disponibilidad y enlaces sin confirmar (`disponibilidad: consultar`). Ruina de edificio añadida el 27-12-2026. Marismas: sin piezas (su imagen de categoría es la placa de la charca). Probado en local, no en la web publicada.
 
 ## Pendiente
 - Datos de cada pieza en `products.js` y confirmar si las miniaturas se incluyen.

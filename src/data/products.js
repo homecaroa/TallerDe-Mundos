@@ -28,6 +28,14 @@ export const CATEGORIA_IMG = {
 
 export const PRODUCTS = [
   {
+    id: 'edificio-02', slug: 'ruina-dos-plantas', nombre: 'Ruina de dos plantas con ventanales', categoria: 'edificios',
+    dimensiones: 'Medidas por confirmar', materiales: 'Materiales por confirmar', escala: null,
+    descripcion: 'Edificio en ruinas con puerta en arco, ventanales, óculo y planta superior con suelo de tablas. Abierto por detrás para colocar miniaturas.',
+    precio: null, imagenes: ['assets/img/ruina-edificio-01.jpg', 'assets/img/ruina-edificio-02.jpg'], enlaces: { wallapop: null, vinted: null },
+    estado: 'publicado', disponibilidad: 'consultar', fecha: '2026-12-27', provisional: false,
+    seo: { titulo: 'Ruina de dos plantas para wargames', descripcion: 'Edificio en ruinas artesanal de dos plantas con ventanales para wargames, juegos de mesa y dioramas.' }
+  },
+  {
     id: 'rio-01', slug: 'set-placas-rio-colina-charca', nombre: 'Set de placas: río, colina nevada y charca', categoria: 'rios',
     dimensiones: 'Medidas por confirmar', materiales: 'Materiales por confirmar', escala: null,
     descripcion: 'Set de placas modulares con un tramo de río, una colina nevada y una zona de arena con roca y charca.',
