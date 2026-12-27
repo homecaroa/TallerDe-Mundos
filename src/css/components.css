@@ -121,13 +121,12 @@ a.chip:hover { background: var(--linea); }
 .cabecera { background: var(--papel); border: 0; border-bottom: 1px solid var(--linea); }
 .bar { min-height: 4.25rem; }
 .logo { font-size: 1.7rem; letter-spacing: .01em; color: var(--tinta); }
-.logo img { height: 2.6rem; }
+.logo img { height: 3rem; }
 .nav a { font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--tinta); }
 .cab-enlaces a, .menu-btn { border-radius: 0; text-transform: uppercase; letter-spacing: .1em; font-size: .75rem; min-height: 2.75rem; align-items: center; }
 .cab-enlaces a { display: inline-flex; }
 .menu-btn { display: inline-flex; }
 @media (min-width: 760px) { .menu-btn { display: none; } }
-.cabecera .logo img { filter: brightness(0) invert(.88); }
 .nav a, .btn, .card, .cat .media img, .card .media img { transition: color .2s, background-color .2s, border-color .2s, transform .5s ease, box-shadow .3s; }
 
 /* Botones */

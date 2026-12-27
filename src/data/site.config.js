@@ -9,9 +9,9 @@ export const SITE = {
   marca: {
     nombre: 'Taller de Mundos', // Elegido; comprobar que Instagram, Wallapop, dominio y OEPM están libres
     esProvisional: true,
-    logo: 'assets/logo-512.png', // PROVISIONAL (logo anterior)
+    logo: 'assets/logo-512.png', // Lupa con tres losetas
     logoCabecera: 'assets/logo-cabecera.png',
-    ogImagen: 'assets/og-caroa.png', // PROVISIONAL: regenerar con el nombre nuevo
+    ogImagen: 'assets/og-taller.png', // Regenerar si cambia el nombre
     eslogan: 'Mundos en miniatura, hechos a mano.',
     descripcion: 'Escenografía artesanal para wargames, juegos de mesa y dioramas: edificios, zonas rocosas, ríos, marismas y colinas hechos a mano.'
   },

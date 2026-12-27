@@ -22,7 +22,7 @@ Rediseño premium (paleta de materiales, tipografía propia alojada en `assets/f
 ## Pendiente
 - Datos de cada pieza en `products.js` y confirmar si las miniaturas se incluyen.
 - Enlaces reales de Wallapop/Vinted/Instagram en `site.config.js`; datos del titular; textos legales revisados.
-- Regenerar `og-caroa.png` y logos con el nombre definitivo (pueden contener el nombre antiguo).
+- Logo nuevo (lupa con tres losetas; favicon con castillo) e imagen para compartir `og-taller.png` aplicados. Regenerar solo si cambia el nombre. `og-caroa.png` y `logo-caroa.png` ya no se usan.
 - Quitar `noindex` al lanzar y definir `SITE.dominio`; sitemap.
 
 ## Pruebas (Fase 2)
